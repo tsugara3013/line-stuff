@@ -138,6 +138,22 @@ app.post('/webhook', async (req, res) => {
         const message = event.message;
         if (message.type !== 'text') continue;
 
+        // Process direct messages and reply to the same person
+        if (event.source?.type === 'user') {
+            try {
+                const { filtered } = await filterCH(message.text);
+
+                await sendLine(
+                    filtered || 'รูปแบบข้อความไม่ตรงตามที่กำหนด',
+                    event.source.userId
+                );
+            } catch (err) {
+                console.error('Direct message error:', err);
+            }
+
+            continue;
+        }
+        
         const groupId = event.source?.groupId;
         let targetGroupId;
 
