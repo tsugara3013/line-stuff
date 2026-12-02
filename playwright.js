@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 async function processMaterials(material) {
 
     const browser = await chromium.launch({
-        headless: true
+        headless: true, // Set to false if you want to see the browser
     });
 
     let finalText = '';
@@ -38,17 +38,17 @@ async function processMaterials(material) {
             'https://siamnomura.codex.co.th/stock_on_hand_class_a'
         );
 
-        await page.locator('.filter-input').nth(0).locator('input').fill(material[0]);
+        await page.locator('.filter-input').nth(1).locator('input').fill(material[0]);
 
-        await page.locator('.filter-input').nth(1).locator('input').fill(material[1]);
+        await page.locator('.filter-input').nth(2).locator('input').fill(material[1]);
 
-        await page.locator('.filter-input').nth(2).locator('input').fill(material[2]);
+        await page.locator('.filter-input').nth(3).locator('input').fill(material[2]);
 
-        await page.locator('.filter-input').nth(3).locator('input').fill(material[3]);
+        await page.locator('.filter-input').nth(4).locator('input').fill(material[3]);
 
-        await page.locator('.filter-input').nth(4).locator('input').fill(material[4]);
+        await page.locator('.filter-input').nth(5).locator('input').fill(material[4]);
 
-        await page.locator('.filter-input').nth(5).locator('input').fill(material[5]);
+        await page.locator('.filter-input').nth(6).locator('input').fill(material[5]);
 
         await page.waitForTimeout(1500); // 1500 ms = 1.5 second
 
