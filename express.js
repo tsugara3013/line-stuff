@@ -137,30 +137,16 @@ app.post('/webhook', async (req, res) => {
 
         const message = event.message;
         if (message.type !== 'text') continue;
+        const { type, groupId, userId } = event.source ?? {};
+        const isDirectMessage = type === 'user';
+        let targetId;
 
-        // Process direct messages and reply to the same person
-        if (event.source?.type === 'user') {
-            try {
-                const { filtered } = await filterCH(message.text);
-
-                await sendLine(
-                    filtered || 'รูปแบบข้อความไม่ตรงตามที่กำหนด',
-                    event.source.userId
-                );
-            } catch (err) {
-                console.error('Direct message error:', err);
-            }
-
-            continue;
-        }
-        
-        const groupId = event.source?.groupId;
-        let targetGroupId;
-
-        if (groupId === process.env.DUMP_GROUP_ID) {
-            targetGroupId = process.env.TEST_TWO;
-        } else if (groupId === process.env.BIG_GROUP_ID) {
-            targetGroupId = process.env.ACTUAL_TARGET_GROUP_ID;
+        if (isDirectMessage && userId) {
+            targetId = userId;
+        } else if (type === 'group' && groupId && groupId === process.env.DUMP_GROUP_ID) {
+            targetId = process.env.TEST_TWO;
+        } else if (type === 'group' && groupId && groupId === process.env.BIG_GROUP_ID) {
+            targetId = process.env.ACTUAL_TARGET_GROUP_ID;
         } else {
             continue;
         }
@@ -170,10 +156,10 @@ app.post('/webhook', async (req, res) => {
 
             // Forward matching -CH rows with customer headers
             if (filtered) {
-                const result = await sendLine(filtered, targetGroupId);
+                const result = await sendLine(filtered, targetId);
                 const sent = result.sentMessages?.[0];
 
-                if (sent?.id) {
+                if (!isDirectMessage && sent?.id) {
                     messagePairs.set(message.id, sent.id);
                     messagePairs.set(sent.id, message.id);
 
@@ -191,6 +177,7 @@ app.post('/webhook', async (req, res) => {
 
             // Forward replies only if customer name matches
             else if (
+                !isDirectMessage &&
                 message.quotedMessageId &&
                 messagePairs.has(message.quotedMessageId)
             ) {
@@ -208,7 +195,7 @@ app.post('/webhook', async (req, res) => {
                     if (targetQuoteToken) {
                         await sendLine(
                             message.text,
-                            targetGroupId,
+                            targetId,
                             targetQuoteToken
                         );
                     }
