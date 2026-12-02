@@ -33,62 +33,62 @@ async function sendLine(message, target, quoteToken = null) {
 }
 
 // Filter -CH materials and remember matching customers
-async function filterCH(text) {
+async function filterCH(text, allowHeaderless = false) {
     const customers = [];
     const filteredSections = [];
 
     for (const section of text.split(/\r?\n\s*\r?\n/)) {
-            const [header, ...rows] = section.trim().split(/\r?\n/);
+        const lines = section.trim().split(/\r?\n/);
+        const matchesCH = row => /\S+-ch\b/i.test(row);
+        const header = allowHeaderless && matchesCH(lines[0]) ? null : lines.shift();
+        const matched = lines.filter(matchesCH);
 
-            const matched = rows.filter(row =>
-                /\S+-ch\b/i.test(row)
-            );
+        if (!matched.length) continue;
 
-            if (!matched.length) continue;
+        if (header !== null) {
+            customers.push(header.split(/ส่ง/)[0].trim());
+        }
 
-            const name = header.split(/ส่ง/)[0].trim();
-            customers.push(name);
+        const processedRows = [];
 
-            const processedRows = [];
+        for (const row of matched) {
+            const material = row.trim().split(/\s+/);
+            const lastFour = material.slice(-4);
 
-            for (const row of matched) {
-                const material = row.trim().split(/\s+/);
-                const lastFour = material.slice(-4);
-
-                if (
-                    material.length < 7 ||
-                    !lastFour.every(x => Number.isFinite(Number(x)))
-                ) {
-                    processedRows.push(row);
-                    continue;
-                }
-
-                // Join from the front until the first element contains -CH
-                while (
-                    material.length > 7 &&
-                    !material[0].toLowerCase().includes('-ch')
-                ) {
-                    material.splice(0, 2, `${material[0]} ${material[1]}`);
-                }
-
-                if (!material[0].toLowerCase().includes('-ch')) {
-                    processedRows.push(row);
-                    continue;
-                }
-
-                const normalized = [
-                    material[0],
-                    material[1],
-                    material.slice(2, -4).join(' '),
-                    ...material.slice(-4)
-                ];
-
-                const replacement = await processMaterials(normalized);
-                processedRows.push(`${row}\n${replacement}`);
+            if (
+                material.length < 7 ||
+                !lastFour.every(x => Number.isFinite(Number(x)))
+            ) {
+                processedRows.push(row);
+                continue;
             }
 
+            // Join from the front until the first element contains -CH
+            while (
+                material.length > 7 &&
+                !material[0].toLowerCase().includes('-ch')
+            ) {
+                material.splice(0, 2, `${material[0]} ${material[1]}`);
+            }
+
+            if (!material[0].toLowerCase().includes('-ch')) {
+                processedRows.push(row);
+                continue;
+            }
+
+            const normalized = [
+                material[0],
+                material[1],
+                material.slice(2, -4).join(' '),
+                ...material.slice(-4)
+            ];
+
+            const replacement = await processMaterials(normalized);
+            processedRows.push(`${row}\n${replacement}`);
+        }
+
         filteredSections.push(
-            [header, ...processedRows].join('\n')
+            (header === null ? processedRows : [header, ...processedRows]).join('\n')
         );
     }
 
@@ -152,7 +152,7 @@ app.post('/webhook', async (req, res) => {
         }
 
         try {
-            const { filtered, customers } = await filterCH(message.text);
+            const { filtered, customers } = await filterCH(message.text, isDirectMessage);
 
             // Forward matching -CH rows with customer headers
             if (filtered) {
