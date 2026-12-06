@@ -6,13 +6,15 @@ const { chromium } = require('playwright');
 async function processMaterials(material) {
 
     const browser = await chromium.launch({
-        headless: true, // Set to false if you want to see the browser
+        headless: false, // Set to false if you want to see the browser
     });
 
     let finalText = '';
+    let page;
+    let signedIn = false;
 
     try {
-        const page = await browser.newPage();
+        page = await browser.newPage();
 
         // Open login page
         await page.goto('https://siamnomura.codex.co.th/signin');
@@ -30,6 +32,7 @@ async function processMaterials(material) {
             timeout: 15000
         });
 
+        signedIn = true;
         console.log('Login successful');
         console.log('Found elements:', await element.allInnerTexts());
 
@@ -107,24 +110,34 @@ async function processMaterials(material) {
         console.log('Current URL:', page.url());
         console.log('Page title:', await page.title());
 
-        // Pause for manual inspection
-        // await page.pause();
+        // Pause only when running this file directly for manual inspection.
+        if (require.main === module) await page.pause();
 
     } catch (error) {
         console.error('Error:', error.message);
     } finally {
+        if (signedIn) {
+            try {
+                const logout = page.getByText(/^(?:logout|log out|sign out|ออกจากระบบ)$/i);
+                await logout.click({ timeout: 5000 });
+                await page.waitForURL(url => url.origin === 'https://siamnomura.codex.co.th' &&
+                    url.pathname === '/signin', { timeout: 5000 });
+            } catch (error) {
+                console.warn('Could not sign out of the stock site:', error.name);
+            }
+        }
         await browser.close();
     }
 
     return finalText;
 }
 
-// if (require.main === module) {
-//     const testMaterial = ['pet-ch', 'aj', 'โคโลน่า ด้านใน', '680', '12', '12000', '10'];
+if (require.main === module) {
+    const testMaterial = ['mcpp-ch', 'ipm', 'โคโลน่า ด้านใน', '1010', '25', '8000', '500'];
 
-//     processMaterials(testMaterial)
-//         .then(result => console.log(result, "this is result"))
-//         .catch(console.error);
-// }
+    processMaterials(testMaterial)
+        .then(result => console.log(result, "this is result"))
+        .catch(console.error);
+}
 
 module.exports = processMaterials;
