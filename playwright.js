@@ -132,12 +132,12 @@ async function processMaterials(material) {
     return finalText;
 }
 
-if (require.main === module) {
-    const testMaterial = ['mcpp-ch', 'ipm', 'โคโลน่า ด้านใน', '1010', '25', '8000', '500'];
+// if (require.main === module) {
+//     const testMaterial = ['mcpp-ch', 'ipm', 'โคโลน่า ด้านใน', '1010', '25', '8000', '500'];
 
-    processMaterials(testMaterial)
-        .then(result => console.log(result, "this is result"))
-        .catch(console.error);
-}
+//     processMaterials(testMaterial)
+//         .then(result => console.log(result, "this is result"))
+//         .catch(console.error);
+// }
 
 module.exports = processMaterials;
