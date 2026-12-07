@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/cargo-group.js" defer></script>
+</head>
+<body>
+  <!-- site-menu -->
+  <main class="shell cargo-delivery-page">
+    <div class="section-heading">
+      <h1>{{heading}}</h1>
+      <a class="cargo-delivery-back" href="{{back}}">{{backLabel}}</a>
+    </div>
+    <p class="source">{{date}}</p>
+    {{details}}
+    <section class="cargo-note" aria-labelledby="cargo-note-title">
+      <h2 id="cargo-note-title">{{sectionTitle}}</h2>
+      {{rolls}}
+    </section>
+  </main>
+  <dialog class="inventory-progress" id="cargo-add-group-progress" aria-labelledby="cargo-add-group-title">
+    <div class="inventory-spinner" aria-hidden="true"></div>
+    <h2 id="cargo-add-group-title" role="status">Creating item group</h2>
+  </dialog>
+  <dialog class="cargo-note cargo-create-dialog" id="vehicle-start-confirm" aria-labelledby="vehicle-start-title" aria-describedby="vehicle-start-description">
+    <form method="dialog">
+      <h2 id="vehicle-start-title">Start this trip?</h2>
+      <p id="vehicle-start-description">The trip will move to Departs and the driving timer will start.</p>
+      <div class="cargo-actions cargo-create-actions">
+        <button type="submit" value="keep" autofocus>Go back</button>
+        <button type="submit" value="start">Start trip</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="cargo-note cargo-create-dialog" id="cargo-group-confirm" aria-labelledby="cargo-group-confirm-title" aria-describedby="cargo-group-confirm-description">
+    <form method="dialog">
+      <h2 id="cargo-group-confirm-title">Delete item group?</h2>
+      <p id="cargo-group-confirm-description"></p>
+      <div class="cargo-actions cargo-create-actions">
+        <button type="submit" value="keep" autofocus>Keep group</button>
+        <button type="submit" value="delete" class="cargo-confirm-cancel">Delete group</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="cargo-note cargo-create-dialog cargo-plan-notice" id="cargo-group-notice" aria-labelledby="cargo-group-notice-message">
+    <h2 id="cargo-group-notice-message"></h2>
+    <form method="dialog"><button autofocus>OK</button></form>
+  </dialog>
+</body>
+</html>

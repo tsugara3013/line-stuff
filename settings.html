@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- site-menu -->
+  <main class="shell">
+    <h1>Settings</h1>
+    <section class="cargo-note user-settings" aria-label="Inventory preferences">
+      <label><input id="show-selected-roll-panel" type="checkbox" checked> Show selected-roll panel</label>
+      <p id="selected-roll-preference-status" class="source" role="status" hidden></p>
+    </section>
+    {{line-account-settings}}
+  </main>
+</body>
+</html>

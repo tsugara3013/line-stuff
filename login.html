@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">MetaCargo</header>
+  <main class="shell entry-shell">
+    <h1>Sign in</h1>
+    <p id="login-message" role="alert">{{login-message}}</p>
+    <form class="login-form" method="post" action="/login">
+      <label>Username <input name="username" value="{{login-username}}" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p><a class="line-login" href="/login/line">Sign in with LINE</a></p>
+    <p><a href="/register/password">Create an account without LINE</a></p>
+    <form method="post" action="/guest">
+      <button type="submit">Continue as guest</button>
+      <p>Guests can browse inventory.</p>
+    </form>
+  </main>
+</body>
+</html>

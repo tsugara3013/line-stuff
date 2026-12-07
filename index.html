@@ -1,31 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Shelf Template</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and filter film roll inventory.">
+  <title>Film roll inventory | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/calendar.js" defer></script>
 </head>
 <body>
-
-  <main class="shelf">
-    <section class="row">
-      <div class="card">Card 1</div>
-      <div class="card">Card 2</div>
-      <div class="card">Card 3</div>
-    </section>
-
-    <section class="row">
-      <div class="card">Card 4</div>
-      <div class="card">Card 5</div>
-      <div class="card">Card 6</div>
-    </section>
-
-    <section class="row">
-      <div class="card">Card 7</div>
-      <div class="card">Card 8</div>
-      <div class="card">Card 9</div>
+  <!-- site-menu -->
+  <main class="shell">
+    <div class="section-heading">
+      <h1>Film roll inventory</h1>
+      <div class="inventory-heading-actions">
+        <span id="source" class="source" hidden></span>
+        <button type="button" id="refresh-inventory" {{write-visibility}}>Update</button>
+        <button type="button" id="import-inventory" aria-haspopup="dialog" {{write-visibility}}>Import Excel</button>
+        <span id="refresh-status" role="status" hidden></span>
+        <span id="scheduled-stock-status" class="source" role="status"></span>
+      </div>
+    </div>
+    <section class="panel" aria-label="Inventory records">
+      <div class="inventory-table">
+        <table aria-label="Film roll inventory">
+          <colgroup id="inventory-columns"></colgroup>
+            <thead>
+              <tr class="toolbar-row">
+                <td id="toolbar-cell" colspan="11">
+                <div class="toolbar">
+                  <div id="summary" role="status">Choose a day or enter a search to see inventory.</div>
+                  <div class="toolbar-actions">
+                    <label for="page-size">Rows per page
+                      <select id="page-size">
+                        <option>10</option>
+                        <option>20</option>
+                        <option>30</option>
+                        <option>40</option>
+                        <option selected>50</option>
+                        <option>60</option>
+                        <option>70</option>
+                        <option>80</option>
+                        <option>90</option>
+                        <option>100</option>
+                      </select>
+                    </label>
+                    <button type="button" id="mobile-filters" aria-controls="filters" aria-expanded="false">Filters</button>
+                    <button type="button" id="group-inventory" aria-pressed="false">Group</button>
+                    <div class="column-actions">
+                      <button type="button" id="show-columns" aria-haspopup="dialog">Columns</button>
+                      <button type="button" id="reset-columns" disabled>Reset columns</button>
+                    </div>
+                    <button type="button" id="clear">Clear filters</button>
+                  </div>
+                </div>
+                </td>
+              </tr>
+              <tr id="filters"></tr>
+              <tr id="headings"></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <footer class="pagination">
+        <span id="range"></span>
+        <div>
+          <button type="button" id="previous" disabled>Previous</button>
+          <button type="button" id="next" disabled>Next</button>
+        </div>
+      </footer>
     </section>
   </main>
-
+  <dialog id="inventory-import-dialog" class="cargo-note cargo-create-dialog" aria-labelledby="inventory-import-title">
+    <h2 id="inventory-import-title">Import stock from Excel</h2>
+    <p>Stock import will be available after the source export format is configured.</p>
+    <label>Excel file <input id="inventory-import-file" type="file" accept=".xls,.xlsx"></label>
+    <p id="inventory-import-status" role="status" hidden></p>
+    <form method="dialog" class="cargo-actions cargo-create-actions">
+      <button>Close</button>
+    </form>
+  </dialog>
+  <dialog id="inventory-progress" class="inventory-progress" aria-labelledby="inventory-progress-title" aria-describedby="inventory-progress-detail">
+    <div class="inventory-spinner" aria-hidden="true"></div>
+    <div role="status" aria-atomic="true">
+      <h2 id="inventory-progress-title"></h2>
+      <p id="inventory-progress-detail"></p>
+    </div>
+  </dialog>
+  <div id="column-picker" class="column-picker" hidden role="dialog" aria-label="Visible columns"></div>
+  <script src="/app.js" defer></script>
 </body>
 </html>

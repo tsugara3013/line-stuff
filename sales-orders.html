@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Orders | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/calendar.js" defer></script>
+  <script src="/sales-orders.js" defer></script>
+</head>
+<body>
+  <!-- site-menu -->
+  <main class="shell sales-orders">
+    <div class="section-heading cargo-heading">
+      <h1>Sales Orders</h1>
+      <button id="sales-orders-date" class="cargo-date-trigger" type="button"></button>
+    </div>
+    <div class="cargo-actions">
+      <button id="sales-orders-import" type="button" {{write-visibility}}>Import Excel</button>
+      <button id="sales-orders-columns" type="button" aria-haspopup="dialog" disabled>Columns</button>
+      <button id="sales-orders-reset-columns" type="button" disabled>Reset columns</button>
+      <button id="sales-orders-search-toggle" type="button" aria-controls="sales-orders-search" aria-expanded="false">Search</button>
+      <input id="sales-orders-search" type="search" aria-label="Search sales orders" placeholder="Search sales orders" hidden>
+      <input id="sales-orders-file" type="file" accept=".xlsx" hidden>
+      <span id="sales-orders-import-status" class="source" role="status"></span>
+    </div>
+    <p id="sales-orders-status" class="source" role="status"></p>
+    <section class="panel sales-orders-table" aria-label="Sales order rows" tabindex="0" hidden>
+      <table aria-label="Sales orders for the selected request date">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+  <div id="sales-orders-column-picker" class="column-picker" role="dialog" aria-label="Visible sales order columns" hidden>
+    <button id="sales-orders-save-columns" class="column-picker-save" type="button">Save as default</button>
+    <span id="sales-orders-columns-status" class="column-picker-status" role="status"></span>
+  </div>
+</body>
+</html>

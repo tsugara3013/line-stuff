@@ -1,21 +1,24 @@
 {
-  "name": "expresstest",
+  "name": "newmetacargo",
   "version": "1.0.0",
-  "main": "express.js",
-  "scripts": {
-    "start": "node express.js"
+  "private": true,
+  "engines": {
+    "node": ">=22"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "scripts": {
+    "dev": "nodemon --watch . --ext js,html,css,sql,env,json --exec \"node --env-file-if-exists=actual.env\" server.js --local-no-login",
+    "start": "node --env-file-if-exists=actual.env server.js",
+    "stock:update": "node --env-file-if-exists=actual.env stockUpdate.js",
+    "stock:cleanup": "node --env-file-if-exists=actual.env stockUpdate.js --clear-unassigned-destinations"
+  },
   "dependencies": {
-    "dotenv": "^18.0.9",
-    "express": "^5.1.0",
     "pg": "^8.16.3",
-    "playwright": "^1.65.0"
+    "playwright": "^1.65.0",
+    "qrcode": "^1.5.4",
+    "read-excel-file": "^9.3.24",
+    "ws": "^8.18.3"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.14"
   }
 }

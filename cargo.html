@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meta Cargo | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/calendar.js" defer></script>
+  <script src="/cargo.js" defer></script>
+</head>
+<body>
+  <!-- site-menu -->
+  <main class="shell cargo-board">
+    <div class="section-heading cargo-heading">
+      <h1>Cargo Tracking</h1>
+      <button id="cargo-date" class="cargo-date-trigger" type="button"></button>
+    </div>
+
+    <div class="cargo-actions cargo-type-filter" id="cargo-type-filter" role="group" aria-label="Delivery type">
+      <button type="button" data-trip-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-trip-filter="one-way" aria-pressed="false">One-way</button>
+      <button type="button" data-trip-filter="customer" aria-pressed="false">Customer deliveries</button>
+      <button type="button" data-trip-filter="pickup" aria-pressed="false">Customer pickups</button>
+    </div>
+    <p id="cargo-status" class="source" role="status"></p>
+    <section class="cargo-stage" aria-labelledby="cargo-plan">
+      <div class="cargo-stage-heading">
+        <h2 id="cargo-plan">Plan</h2>
+        <div class="cargo-actions">
+          <button type="button" id="cargo-create" aria-haspopup="dialog" {{write-visibility}}>Create</button>
+          <button type="button" id="cargo-upload-excel" aria-haspopup="dialog" {{write-visibility}}>Upload Excel</button>
+          <button type="button" id="cargo-edit-mode" aria-pressed="false" {{write-visibility}}>Edit</button>
+          <button type="button" id="cargo-delete-mode" aria-pressed="false" {{write-visibility}}>Delete</button>
+        </div>
+      </div>
+      <div class="cargo-cards" data-stage="plan" hidden></div>
+    </section>
+
+    <section class="cargo-stage" aria-labelledby="cargo-departs">
+      <div class="cargo-stage-heading">
+        <h2 id="cargo-departs">Departs</h2>
+        <div class="cargo-actions"><button type="button" disabled>Cancel</button></div>
+      </div>
+      <div class="cargo-cards" data-stage="departs" hidden></div>
+    </section>
+
+    <section class="cargo-stage" aria-labelledby="cargo-arrived">
+      <div class="cargo-stage-heading"><h2 id="cargo-arrived">Arrived Waiting</h2></div>
+      <div class="cargo-cards" data-stage="arrived" hidden></div>
+    </section>
+    <section class="cargo-stage" aria-labelledby="cargo-repair">
+      <div class="cargo-stage-heading"><h2 id="cargo-repair">Repair</h2></div>
+      <div class="cargo-cards" data-stage="repair" hidden></div>
+    </section>
+    <section class="cargo-stage" aria-labelledby="cargo-return">
+      <div class="cargo-stage-heading"><h2 id="cargo-return">Return</h2></div>
+      <div class="cargo-cards" data-stage="return" hidden></div>
+    </section>
+    <section class="cargo-stage" aria-labelledby="cargo-finish">
+      <div class="cargo-stage-heading">
+        <h2 id="cargo-finish">Finish Delivery</h2>
+        <div class="cargo-actions">
+          <button type="button" id="cargo-export-mode" aria-pressed="false" {{export-visibility}}>Export</button>
+        </div>
+      </div>
+      <div class="cargo-cards" data-stage="finish" hidden></div>
+    </section>
+    <section class="cargo-stage" aria-labelledby="cargo-cancel">
+      <div class="cargo-stage-heading"><h2 id="cargo-cancel">Cancel</h2></div>
+      <div class="cargo-cards" data-stage="cancel" hidden></div>
+    </section>
+  </main>
+  <dialog id="cargo-create-dialog" class="cargo-create-dialog cargo-plan-dialog" aria-labelledby="cargo-create-title">
+    <div class="cargo-plan-presets">
+      <button type="button" id="cargo-transfer-preset" aria-pressed="true">Transfer item</button>
+      <button type="button" id="cargo-customer-form" aria-pressed="false">Customer delivery</button>
+      <button type="button" id="cargo-pickup-form" aria-pressed="false">Customer pickup</button>
+    </div>
+    <form id="cargo-create-form" class="cargo-note">
+      <h2 id="cargo-create-title">Create delivery</h2>
+      <p id="cargo-create-date" class="source"></p>
+      <div class="cargo-create-fields">
+        <label>Driver
+          <select name="driver" aria-label="Driver" required autofocus>
+            <option value="">Select a driver</option>
+          </select>
+        </label>
+        <label><span id="cargo-origin-label">From</span> <input name="origin" maxlength="80" required></label>
+        <label id="cargo-round-field">Round <input name="round" type="number" min="1" max="9999" step="1" required></label>
+        <label>Vehicle type <input name="vehicle" maxlength="80" required></label>
+      </div>
+      <label id="cargo-destination-field"><span id="cargo-destination-label">Destination</span> <input name="destination" maxlength="80" placeholder="Name or customer code" required></label>
+      <div class="cargo-customer-match" id="cargo-destination-match" aria-live="polite" hidden></div>
+      <fieldset class="cargo-customers" id="cargo-customers-field" hidden>
+        <legend>Customers</legend>
+        <div id="cargo-customer-fields"></div>
+        <button id="cargo-add-customer" type="button">Add customer</button>
+      </fieldset>
+      <label>Planned departure time (Bangkok) <input type="time" name="plannedDeparture"></label>
+      {{add-trip-instructions}}
+      <div id="cargo-destination-instructions">{{add-destination-instructions}}</div>
+      <template id="cargo-customer-instructions">{{add-customer-instructions}}</template>
+      <p id="cargo-create-status" role="status"></p>
+      <div class="cargo-actions cargo-create-actions">
+        <button id="cargo-create-cancel" type="button">Cancel</button>
+        <button type="submit">Create delivery</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="cargo-upload-dialog" class="cargo-note cargo-create-dialog" aria-labelledby="cargo-upload-title">
+    <form id="cargo-upload-form">
+      <h2 id="cargo-upload-title">Upload Excel</h2>
+      <p>Choose an .xls or .xlsx workbook up to 10 MB. The upload is saved for later import.</p>
+      <label for="cargo-workbook">Excel workbook</label>
+      <input id="cargo-workbook" name="workbook" type="file" accept=".xls,.xlsx" required autofocus>
+      <p id="cargo-upload-status" role="status"></p>
+      <div class="cargo-actions cargo-create-actions">
+        <button type="button" id="cargo-upload-close">Close</button>
+        <button type="submit">Upload</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="cargo-export-dialog" class="cargo-note cargo-create-dialog" aria-labelledby="cargo-export-title">
+    <h2 id="cargo-export-title">Export done</h2>
+    <form method="dialog" class="cargo-actions cargo-create-actions">
+      <button type="submit">OK</button>
+    </form>
+  </dialog>
+  <dialog id="cargo-cancel-dialog" class="cargo-note cargo-create-dialog" aria-labelledby="cargo-cancel-title" aria-describedby="cargo-cancel-description">
+    <form method="dialog">
+      <h2 id="cargo-cancel-title">Cancel delivery?</h2>
+      <p id="cargo-cancel-delivery" class="source"></p>
+      <p id="cargo-cancel-description">This delivery will move from Plan to Cancel.</p>
+      <div class="cargo-actions cargo-create-actions">
+        <button type="submit" value="keep" autofocus>Keep in Plan</button>
+        <button type="submit" value="cancel" class="cargo-confirm-cancel">Cancel delivery</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

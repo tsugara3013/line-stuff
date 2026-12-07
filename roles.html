@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Role Setting | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/roles.js" defer></script>
+</head>
+<body>
+  <!-- site-menu -->
+  <main class="shell">
+    <div class="section-heading"><h1>Role Setting</h1></div>
+    <p class="source role-settings-status" role="status">{{status}}</p>
+    <div class="cargo-note role-settings" {{editorVisibility}}>
+      <table aria-label="User roles and default inventory">
+        <thead>
+          <tr><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Inventory</th><th scope="col">Level</th></tr>
+        </thead>
+        <tbody>{{records}}</tbody>
+      </table>
+    </div>
+  </main>
+  <dialog id="role-edit-dialog" class="cargo-note cargo-create-dialog" aria-labelledby="role-edit-title">
+    <form id="role-edit-form">
+      <h2 id="role-edit-title"></h2>
+      <p id="role-edit-account" class="source"></p>
+      <input type="hidden" name="csrf" value="{{csrf}}">
+      <label for="role-edit-value">New value</label>
+      <input id="role-edit-value" name="value" maxlength="120" required autofocus>
+      <div id="role-level-choices" class="cargo-actions" aria-label="Level choices" hidden>
+        <button type="button" data-level="1">1</button>
+        <button type="button" data-level="2">2</button>
+        <button type="button" data-level="3">3</button>
+      </div>
+      <p id="role-edit-status" class="source role-settings-status" role="status"></p>
+      <div class="cargo-actions cargo-create-actions">
+        <button type="button" id="role-edit-close">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

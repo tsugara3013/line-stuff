@@ -1,0 +1,49 @@
+<aside class="selected-roll-panel" id="selected-roll-panel" data-preference-scope="{{selection-scope}}" aria-label="Selected inventory rows" hidden>
+  <div class="selected-roll-header">
+    <span id="selected-roll-count" role="status"></span>
+    <div class="selected-roll-header-buttons">
+      <button id="selected-roll-toggle" type="button" aria-label="Show selected rows" aria-expanded="false" aria-controls="selected-roll-content"><span aria-hidden="true">&#9662;</span></button>
+      <button id="selected-roll-close" type="button" aria-label="Close panel and deselect all" title="Close panel and deselect all">&times;</button>
+    </div>
+  </div>
+  <div id="selected-roll-content" hidden>
+    <div class="selected-roll-actions">
+      <button id="selected-roll-show" type="button">Show selected</button>
+      <button id="selected-roll-clear" type="button">Deselect all</button>
+    </div>
+    <div class="selected-roll-actions selected-roll-copy-actions">
+      <button id="selected-roll-ids-only" type="button" aria-pressed="false">Roll IDs only</button>
+      <button id="selected-roll-copy" type="button">Copy all</button>
+    </div>
+    <p id="selected-roll-copy-status" class="source" role="status" hidden></p>
+    <ul id="selected-roll-list"></ul>
+  </div>
+</aside>
+<dialog id="selected-roll-jump" class="cargo-note cargo-create-dialog" aria-labelledby="selected-roll-jump-title">
+  <h2 id="selected-roll-jump-title">Open Inventory to show selected rows?</h2>
+  <form method="dialog" class="cargo-actions cargo-create-actions">
+    <button autofocus>Cancel</button>
+    <button type="submit" formmethod="get" formaction="/inventory" name="selected" value="1">Open Inventory</button>
+  </form>
+</dialog>
+  <div id="inventory-row-menu" class="column-picker inventory-row-menu" hidden role="group" aria-label="Roll actions">
+    <p id="inventory-row-barcode" hidden></p>
+    <div class="inventory-row-actions">
+      <button type="button" data-action="barcode">Copy barcode</button>
+      <button type="button" data-action="roll_id">Copy roll ID</button>
+      <button type="button" data-action="history">Show history</button>
+      <button type="button" data-action="delivery" disabled>Jump to delivery</button>
+    </div>
+    <img id="inventory-row-qr" width="128" height="128" alt="QR code for this barcode" hidden>
+  </div>
+  <p id="inventory-row-feedback" class="column-picker inventory-row-feedback" role="status" hidden></p>
+  <dialog class="cargo-barcode-dialog" id="cargo-barcode-dialog" aria-labelledby="cargo-barcode-title">
+    <div class="cargo-barcode-dialog-header">
+      <h2 id="cargo-barcode-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div class="cargo-barcode-history" aria-label="Barcode history"></div>
+  </dialog>
+<script src="/roll-history.js" defer></script>
+<script src="/roll-menu.js" defer></script>
+<script src="/selected-rolls.js" defer></script>

@@ -1,0 +1,26 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="masthead">MetaCargo</header>
+  <main class="shell entry-shell">
+    <h1>Create an account</h1>
+    <p>{{registration-intro}}</p>
+    <p id="login-message" role="alert">{{registration-message}}</p>
+    {{registration-line-option}}
+    <form class="login-form" method="post" action="{{registration-action}}">
+      <label>Username <input name="username" autocomplete="username" minlength="3" maxlength="50" required></label>
+      <small>Use 3–50 letters, numbers, periods, underscores, or hyphens.</small>
+      <label>Password <input name="password" type="password" autocomplete="new-password" minlength="4" maxlength="128" required></label>
+      <label>Confirm password <input name="confirm" type="password" autocomplete="new-password" minlength="4" maxlength="128" required></label>
+      <button type="submit">Create account</button>
+    </form>
+    <a href="/login">Back to sign in</a>
+  </main>
+</body>
+</html>

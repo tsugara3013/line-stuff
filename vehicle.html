@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Vehicle | MetaCargo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/calendar.js" defer></script>
+  <script src="/cargo.js" defer></script>
+</head>
+<body>
+  <!-- site-menu -->
+  <main class="shell cargo-board">
+    <div class="section-heading cargo-heading">
+      <h1>Your Vehicle</h1>
+      <button id="cargo-date" class="cargo-date-trigger" type="button"></button>
+    </div>
+
+    <p id="cargo-status" class="source" role="status"></p>
+    <div id="vehicle-trips" class="cargo-cards vehicle-trips" aria-label="Your trips" hidden></div>
+    <section id="vehicle-completed" class="cargo-stage" aria-labelledby="vehicle-completed-title" hidden>
+      <h2 id="vehicle-completed-title">Completed trips</h2>
+      <div class="cargo-cards vehicle-trips"></div>
+    </section>
+  </main>
+</body>
+</html>

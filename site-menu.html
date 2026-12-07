@@ -1,0 +1,55 @@
+  <header class="masthead">
+    <div class="shell masthead-layout">
+      <a href="/" class="menu-trigger">MENU</a>
+      <a class="masthead-brand" href="/" aria-label="MetaCargo menu">MetaCargo</a>
+      {{masthead-account}}
+    </div>
+  </header>
+  <nav class="hotbar" aria-label="Page shortcuts" data-preference-scope="{{hotbar-scope}}">
+    <div class="hotbar-inner">
+      <div id="hotbar-internal" class="hotbar-links">{{hotbar-internal}}</div>
+      <button id="hotbar-customize" type="button" aria-haspopup="dialog" aria-label="Customize shortcuts" title="Customize shortcuts" hidden>&#9881;</button>
+      <div id="hotbar-external" class="hotbar-links">{{hotbar-external}}</div>
+    </div>
+  </nav>
+  <dialog id="hotbar-settings" class="hotbar-settings" aria-labelledby="hotbar-settings-title">
+    <h2 id="hotbar-settings-title">Customize shortcuts</h2>
+    <div id="hotbar-options">
+      <section aria-labelledby="internal-shortcuts-title">
+        <h3 id="internal-shortcuts-title">Internal</h3>
+        <ul id="hotbar-internal-options"></ul>
+      </section>
+      <section aria-labelledby="external-shortcuts-title">
+        <h3 id="external-shortcuts-title">External</h3>
+        <ul id="hotbar-external-options"></ul>
+      </section>
+    </div>
+    <p id="hotbar-status" role="status"></p>
+    <form method="dialog" class="hotbar-actions">
+      <button id="hotbar-reset" type="button">Reset</button>
+      <button value="cancel">Cancel</button>
+      <button id="hotbar-save" type="button">Save</button>
+    </form>
+  </dialog>
+  <script src="/hotbar.js" defer></script>
+
+  <dialog id="write-verification" class="cargo-note cargo-create-dialog" aria-labelledby="write-verification-title">
+    <h2 id="write-verification-title">Confirm your identity</h2>
+    <p>Verify before changing MetaCargo data.</p>
+    <form id="write-password-form">
+      <label>MetaCargo password <input name="password" type="password" maxlength="128" autocomplete="current-password" required></label>
+      <button type="submit">Verify password</button>
+    </form>
+    <div id="write-line-verification" hidden>
+      <button type="button" id="write-send-line-code">Send LINE code</button>
+      <form id="write-line-code-form" hidden>
+        <label>LINE code <input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+        <button type="submit">Verify LINE code</button>
+      </form>
+    </div>
+    <p id="write-verification-status" role="status"></p>
+    <form method="dialog"><button value="cancel">Cancel</button></form>
+  </dialog>
+  <script src="/write-verification.js" defer></script>
+
+{{selected-rolls-panel}}

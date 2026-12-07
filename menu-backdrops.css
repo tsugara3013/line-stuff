@@ -1,0 +1,346 @@
+/* Temporary menu artwork. Replace the scene rules or their decorative layers with the final drawings. */
+.menu-choices .menu-choice {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.menu-art,
+.menu-art > span,
+.menu-art::before,
+.menu-art::after {
+  position: absolute;
+  pointer-events: none;
+}
+
+.menu-art {
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.menu-art::before,
+.menu-art::after { content: ''; }
+
+.menu-label {
+  position: relative;
+  color: #fff5e9;
+  text-shadow: 0 2px 10px #140f0c, 0 1px 3px #140f0c;
+}
+
+.menu-choice::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  background: radial-gradient(ellipse at center, #161522c9, #19162136 80%);
+  pointer-events: none;
+}
+
+/* Warehouse aisle, with shelf uprights and cartons on three levels. */
+.scene-warehouse {
+  background: linear-gradient(#343f60 0 64%, #262631 64% 100%);
+}
+
+.scene-warehouse::before {
+  inset: 0;
+  opacity: .7;
+  background: repeating-linear-gradient(108deg, transparent 0 18%, #bda780 18.5% 19%, transparent 20% 30%);
+  clip-path: polygon(0 100%, 44% 58%, 55% 58%, 100% 100%);
+}
+
+.scene-warehouse::after {
+  inset: 0 9% 38%;
+  background: #f9d9956e;
+  clip-path: polygon(48% 6%, 52% 6%, 78% 100%, 23% 100%);
+  opacity: .24;
+  transition: opacity 250ms ease;
+}
+
+.scene-warehouse > span {
+  top: 13%;
+  bottom: 19%;
+  width: 42%;
+  background:
+    repeating-linear-gradient(0deg, #3c4352 0 6%, transparent 6% 33.33%),
+    repeating-linear-gradient(90deg, #535b67 0 5%, transparent 5% 30%, #535b67 30% 35%),
+    repeating-linear-gradient(90deg, #aa7852 0 15%, #c5976d 15% 27%, #694c3a 27% 35%);
+  border: 3px solid #69717e;
+  transition: transform 360ms ease;
+}
+
+.scene-warehouse > span:first-child { left: -4%; transform: skewY(11deg); }
+.scene-warehouse > span:last-child { right: -4%; transform: skewY(-11deg); }
+.menu-choice:is(:hover, :focus-visible) .scene-warehouse::after { opacity: .7; }
+.menu-choice:is(:hover, :focus-visible) .scene-warehouse > span:first-child { transform: translateX(-5%) skewY(11deg) scale(1.06); }
+.menu-choice:is(:hover, :focus-visible) .scene-warehouse > span:last-child { transform: translateX(5%) skewY(-11deg) scale(1.06); }
+
+/* Loading bay, truck and cartons. */
+.scene-dock {
+  background: linear-gradient(#47566e 0 68%, #34343e 68% 100%);
+}
+
+.scene-dock::before {
+  inset: 9% 35% 23% -4%;
+  border: 3px solid #a49680;
+  background: repeating-linear-gradient(0deg, #72695e 0 8px, #8c8173 8px 10px);
+}
+
+.scene-dock::after {
+  bottom: 23%;
+  left: 5%;
+  width: 33%;
+  height: 43%;
+  border: 4px solid #6b6870;
+  border-bottom: 8px solid #c49555;
+  background: repeating-linear-gradient(#242833 0 8px, #3b404b 8px 10px);
+}
+
+.scene-dock > span:first-child {
+  z-index: 1;
+  bottom: 23%;
+  right: 2%;
+  width: 58%;
+  height: 35%;
+  background: linear-gradient(90deg, #c6a87d 0 68%, #8f533d 68% 100%);
+  clip-path: polygon(0 0, 68% 0, 68% 19%, 87% 19%, 95% 48%, 100% 49%, 100% 78%, 90% 78%, 88% 100%, 75% 100%, 73% 78%, 23% 78%, 21% 100%, 8% 100%, 6% 78%, 0 78%);
+  transition: transform 480ms ease;
+}
+
+.scene-dock > span:first-child::before,
+.scene-dock > span:last-child::before,
+.scene-road > span:last-child::before {
+  position: absolute;
+  content: '';
+}
+
+.scene-dock > span:first-child::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, #181a21 0 35%, transparent 39%) 2% 100% / 30% 45% no-repeat,
+    radial-gradient(ellipse at center, #181a21 0 35%, transparent 39%) 94% 100% / 30% 45% no-repeat,
+    linear-gradient(#657b8e, #455765) 89% 32% / 14% 20% no-repeat;
+}
+
+.scene-dock > span:last-child {
+  z-index: 2;
+  width: 11%;
+  height: 13%;
+  left: 24%;
+  bottom: 23%;
+  border: 1px solid #d5ae7b;
+  background: linear-gradient(90deg, #ae7c46 42%, #e1b876 42% 58%, #ae7c46 58%);
+  transition: transform 420ms ease 140ms;
+}
+
+.scene-dock > span:last-child::before {
+  inset: 34% auto 0 -45%;
+  width: 52%;
+  border: 1px solid #cfab83;
+  background: #8c603b;
+}
+
+.menu-choice:is(:hover, :focus-visible) .scene-dock > span:first-child { transform: translateX(-10%); }
+.menu-choice:is(:hover, :focus-visible) .scene-dock > span:last-child { transform: translate(75%, -38%); }
+
+/* Car on a two-lane road. */
+.scene-road {
+  background: linear-gradient(#39465d 0 55%, #37363a 55% 100%);
+}
+
+.scene-road::before {
+  inset: 11% 0 45%;
+  background: #50566a;
+  clip-path: polygon(0 68%, 13% 42%, 21% 48%, 34% 2%, 46% 46%, 55% 37%, 68% 61%, 80% 13%, 100% 58%, 100% 100%, 0 100%);
+}
+
+.scene-road > span:first-child {
+  inset: 54% 0 14%;
+  border-block: 2px solid #b4a18c;
+  background: #484852;
+}
+
+.scene-road > span:first-child::after {
+  position: absolute;
+  inset: 48% 0 auto;
+  height: 3px;
+  content: '';
+  background: repeating-linear-gradient(90deg, #dbc086 0 40px, transparent 40px 76px);
+}
+
+.scene-road > span:last-child {
+  width: clamp(92px, 21%, 170px);
+  height: 35%;
+  bottom: 24%;
+  left: 58%;
+  background: #b05f46;
+  clip-path: polygon(0 50%, 15% 41%, 29% 7%, 67% 7%, 80% 37%, 95% 45%, 100% 63%, 100% 80%, 88% 80%, 84% 100%, 72% 100%, 67% 80%, 30% 80%, 26% 100%, 14% 100%, 10% 80%, 0 80%);
+  transition: transform 450ms ease;
+}
+
+.scene-road > span:last-child::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, #191b25 0 36%, transparent 40%) 3% 100% / 33% 45% no-repeat,
+    radial-gradient(ellipse at center, #191b25 0 36%, transparent 40%) 91% 100% / 33% 45% no-repeat,
+    linear-gradient(#96a7b4, #627586) 49% 19% / 39% 28% no-repeat,
+    linear-gradient(#ffe1a1, #ffe1a1) 100% 57% / 13% 9% no-repeat;
+}
+
+.menu-choice:is(:hover, :focus-visible) .scene-road > span:last-child { transform: translateX(30%); }
+.menu-choice:is(:hover, :focus-visible) .scene-road > span:first-child::after { animation: road-lines .7s linear infinite; }
+@keyframes road-lines { to { background-position: -76px 0; } }
+
+.scene-roles {
+  background: radial-gradient(ellipse at 50% 72%, #3a545b, #242e42 65%, #1d2331);
+}
+.scene-roles > span {
+  --face: #cab8a4;
+  --shirt: #626f81;
+  top: 50%;
+  left: 50%;
+  width: clamp(48px, 12vw, 130px);
+  aspect-ratio: 3 / 4;
+  translate: calc(-50% + var(--x)) calc(-50% + var(--y));
+  rotate: var(--tilt);
+  border: 1px solid #a796846e;
+  border-radius: 13%;
+  box-shadow: 3px 7px 14px #151924a6;
+  background:
+    var(--accessory),
+    radial-gradient(circle at 50% 34%, var(--face) 0 18%, transparent 19%),
+    radial-gradient(ellipse at 50% 98%, var(--shirt) 0 43%, transparent 44%),
+    linear-gradient(155deg, #556273, #292f43);
+}
+.scene-roles .profile-hard-hat {
+  --x: -113%; --y: 8%; --tilt: -15deg; --shirt: #80513b;
+  --accessory: linear-gradient(#d6a557, #d6a557) 50% 27% / 48% 4% no-repeat,
+    radial-gradient(ellipse at 50% 100%, #e4b765 0 70%, transparent 74%) 50% 15% / 40% 14% no-repeat;
+}
+.scene-roles .profile-headset {
+  --x: 110%; --y: 7%; --tilt: 15deg; --shirt: #565a85;
+  --accessory: radial-gradient(ellipse at 50% 65%, transparent 0 44%, #343345 46% 60%, transparent 62%) 50% 21% / 55% 26% no-repeat,
+    linear-gradient(#343345, #343345) 28% 44% / 10% 4% no-repeat;
+}
+.scene-roles .profile-uniform {
+  --x: -59%; --y: -8%; --tilt: -8deg; --shirt: #58726a;
+  --accessory: linear-gradient(#a3b5a1, #a3b5a1) 31% 84% / 13% 5% no-repeat,
+    linear-gradient(#a3b5a1, #a3b5a1) 69% 84% / 13% 5% no-repeat,
+    linear-gradient(#354d46, #354d46) 50% 24% / 38% 11% no-repeat;
+}
+.scene-roles .profile-office {
+  --x: 61%; --y: -9%; --tilt: 9deg; --shirt: #82755e;
+  --accessory: linear-gradient(#b57b56, #b57b56) 50% 79% / 6% 25% no-repeat,
+    linear-gradient(#ebe2c5, #ebe2c5) 55% 88% / 15% 12% no-repeat;
+}
+.scene-roles .profile-suit {
+  --x: 0%; --y: 11%; --tilt: -2deg; --shirt: #344460;
+  --accessory: linear-gradient(#b26159, #b26159) 50% 87% / 7% 21% no-repeat,
+    linear-gradient(63deg, transparent 47%, #d9d0bd 48% 62%, transparent 63%) 34% 77% / 24% 25% no-repeat,
+    linear-gradient(-63deg, transparent 47%, #d9d0bd 48% 62%, transparent 63%) 66% 77% / 24% 25% no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-roles > span {
+    transition: translate 340ms ease-out, rotate 340ms ease-out;
+  }
+  .menu-choice:is(:hover, :focus-visible) .scene-roles > span {
+    translate: calc(-50% + var(--x) + var(--fan-x)) calc(-50% + var(--y) - var(--lift));
+    rotate: calc(var(--tilt) + var(--fan-angle));
+  }
+  .scene-roles .profile-hard-hat { --fan-x: -18%; --lift: 4%; --fan-angle: -5deg; }
+  .scene-roles .profile-headset { --fan-x: 18%; --lift: 4%; --fan-angle: 5deg; }
+  .scene-roles .profile-uniform { --fan-x: -10%; --lift: 9%; --fan-angle: -3deg; }
+  .scene-roles .profile-office { --fan-x: 10%; --lift: 9%; --fan-angle: 3deg; }
+  .scene-roles .profile-suit { --fan-x: 0%; --lift: 13%; --fan-angle: 2deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-art::after,
+  .menu-art > span { transition: none; }
+  .menu-choice:is(:hover, :focus-visible) .scene-road > span:first-child::after { animation: none; }
+}
+
+.menu-title { display: flex; align-items: center; gap: 6px; }
+#menu-backdrop-toggle {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+#menu-backdrop-toggle span {
+  display: inline-block;
+  width: 14px;
+  height: 12px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: linear-gradient(145deg, transparent 50%, currentColor 51%);
+}
+#menu-backdrop-toggle[aria-pressed="false"] span { background: none; }
+.menu-choices[data-backdrops="off"] .menu-art,
+.menu-choices[data-backdrops="off"] .menu-choice::after { display: none; }
+.menu-choices[data-backdrops="off"] .menu-label { color: inherit; text-shadow: none; }
+
+/* Customer storefront with an awning and lit windows. */
+.scene-customers { background: linear-gradient(#4f5a69 0 70%, #41403c 70%); }
+.scene-customers::before {
+  inset: 9% 11% 16%;
+  border: 3px solid #ad9476;
+  background: #756358;
+}
+.scene-customers > span:first-child {
+  inset: 25% 7% 53%;
+  background: repeating-linear-gradient(90deg, #a05242 0 12%, #dbbd91 12% 24%);
+  clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+}
+.scene-customers > span:last-child {
+  inset: 51% 18% 20%;
+  border: 4px solid #493a38;
+  background: linear-gradient(90deg, #c3a178 0 43%, #493a38 43% 57%, #c3a178 57%);
+  transition: filter 250ms ease;
+}
+.menu-choice:is(:hover, :focus-visible) .scene-customers > span:last-child { filter: brightness(1.35); }
+
+/* Sales order sheets on a packing desk. */
+.scene-sales-orders { background: linear-gradient(145deg, #1e353c, #466365); }
+.scene-sales-orders > span {
+  top: -13%;
+  width: 42%;
+  height: 128%;
+  border: 1px solid #ddd0ac;
+  border-radius: 4px;
+  box-shadow: 0 7px 16px #14242980;
+}
+.scene-sales-orders > span:first-child {
+  left: 14%;
+  background: #9aaeaa;
+  transform: rotate(-17deg);
+}
+.scene-sales-orders > span:last-child {
+  right: 13%;
+  background:
+    linear-gradient(#826b54, #826b54) 18% 24% / 53% 5% no-repeat,
+    linear-gradient(90deg, transparent 68%, #af9e81 68% 70%, transparent 70%) 0 68% / 100% 48% no-repeat,
+    repeating-linear-gradient(#af9e81 0 1px, transparent 1px 7px) 50% 70% / 68% 43% no-repeat,
+    #d8c8a5;
+  transform: rotate(13deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-sales-orders > span { transition: transform 250ms ease; }
+  .menu-choice:is(:hover, :focus-visible) .scene-sales-orders > span:first-child { transform: translateX(-6%) rotate(-21deg); }
+  .menu-choice:is(:hover, :focus-visible) .scene-sales-orders > span:last-child { transform: translateX(6%) rotate(17deg); }
+}
+
+.scene-settings { background: linear-gradient(145deg, #333d51, #596780); }
+.scene-settings > span { left: 16%; right: 16%; height: 20%; border-radius: 999px; background: #26334b; border: 1px solid #91a3bd; }
+.scene-settings > span:first-child { top: 24%; }
+.scene-settings > span:last-child { bottom: 23%; }
+.scene-settings > span::after { content: ""; position: absolute; inset: -25% auto -25% 18%; width: 20%; border-radius: 6px; background: #b9c4d7; }
+.scene-settings > span:last-child::after { left: 62%; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-settings > span::after { transition: left 220ms ease; }
+  .menu-choice:is(:hover, :focus-visible) .scene-settings > span:first-child::after { left: 28%; }
+  .menu-choice:is(:hover, :focus-visible) .scene-settings > span:last-child::after { left: 52%; }
+}
